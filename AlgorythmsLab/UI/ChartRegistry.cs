@@ -1,0 +1,21 @@
+using System;
+using System.Collections.Generic;
+using AlgorythmsLab.Benchmark;
+using Plotly.NET;
+namespace AlgorythmsLab.UI;
+
+public static class ChartRegistry
+{
+    private static readonly ChartBuilder Builder = new();
+
+    public static Dictionary<string, Func<GenericChart>> All { get; } =
+        new()
+        {
+            ["const"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForConstant(5, 5, 10000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            }
+        };
+}
