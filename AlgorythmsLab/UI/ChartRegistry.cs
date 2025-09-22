@@ -11,9 +11,16 @@ public static class ChartRegistry
     public static Dictionary<string, Func<GenericChart>> All { get; } =
         new()
         {
-            ["const"] = () =>
+            ["Const"] = () =>
             {
-                var chartData = Experiments.BuildChartDataForConstant(5, 5, 10000);
+                var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
+
+            ["Summa"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
                 var chart = Builder.Build2DLineChart(chartData);
                 return chart;
             }

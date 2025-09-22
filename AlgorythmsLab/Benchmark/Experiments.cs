@@ -28,6 +28,16 @@ namespace AlgorythmsLab.Benchmark
         public string GetApproxFuncTitle() => "const";
     }
 
+    public class SummTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new SummTask(data);
+        public string GetChartTitle() => "Cумма элементов";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
     public static class Experiments
     {
         private static readonly Random Rnd = new();
@@ -65,6 +75,13 @@ namespace AlgorythmsLab.Benchmark
             int warmupCount, int repetitionsCount, int dataSize)
         {
             var factory = new ConstantTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForSum(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new SummTaskFactory();
             return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
         }
     }
