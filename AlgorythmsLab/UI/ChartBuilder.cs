@@ -1,23 +1,29 @@
+using AlgorythmsLab.Benchmark;
+using Plotly.NET;
+using Plotly.NET.CSharp;
+using Plotly.NET.LayoutObjects;
 using System;
 using System.Linq;
-using Plotly.NET;
 using Chart = Plotly.NET.CSharp.Chart;
-using AlgorythmsLab.Benchmark;
 
-namespace  AlgorythmsLab.UI;
+namespace AlgorythmsLab.UI;
 
 public class ChartBuilder
 {
     public GenericChart Build2DLineChart(ChartData cd)
     {
+        // Линия с маркерами для экспериментальных результатов
         var s1 = Chart
-            .Line<double, double, string>(
-                cd.EmpiricalResults.Select(p => p.XAxis),
-                cd.EmpiricalResults.Select(p => p.YAxis),
+            .Scatter<double, double, string>(
+                x: cd.EmpiricalResults.Select(p => p.XAxis),
+                y: cd.EmpiricalResults.Select(p => p.YAxis),
+                mode: Plotly.NET.StyleParam.Mode.Lines_Markers,
                 Name: "Экспериментальные результаты",
                 ShowLegend: true,
-                LineColor: Color.fromHex("#3E9BCB"),
-                LineWidth: 2.5);
+                LineColor: Color.fromHex("#000000"),
+                LineWidth: 1.5,
+                MarkerColor: Color.fromHex("#000000"),
+                MarkerSymbol: StyleParam.MarkerSymbol.Circle);
 
         var s2 = Chart
             .Line<double, double, string>(
@@ -25,13 +31,31 @@ public class ChartBuilder
                 cd.TheoreticalResults.Select(p => p.YAxis),
                 Name: $"Аппроксимация на основе теоретических оценок ({cd.ApproximationFunction})",
                 ShowLegend: true,
-                LineColor: Color.fromHex("#FF9A3C"),
-                LineWidth: 2.5);
+                LineColor: Color.fromHex("#f50000"),
+                LineWidth: 3);
 
         return Plotly.NET.Chart.Combine([s1, s2])
             .WithTitle(cd.Title)
             .WithXAxisStyle(Title.init(cd.XAxisTitle))
-            .WithYAxisStyle(Title.init(cd.YAxisTitle));
+            .WithYAxisStyle(Title.init(cd.YAxisTitle))
+            .WithLayout(Layout.init<IConvertible>(
+                PlotBGColor: Color.fromHex("#FFFFFF"),
+                PaperBGColor: Color.fromHex("#FFFFFF")
+            ))
+            .WithXAxisStyle<IConvertible, IConvertible, IConvertible>(
+                LineColor: Color.fromHex("#000000"),
+                Mirror: StyleParam.Mirror.All,
+                ShowLine: true,
+                GridColor: Color.fromHex("#cccccc"),
+                ShowGrid: true
+            )
+            .WithYAxisStyle<IConvertible, IConvertible, IConvertible>(
+                LineColor: Color.fromHex("#000000"),
+                Mirror: StyleParam.Mirror.All,
+                ShowLine: true,
+                GridColor: Color.fromHex("#cccccc"),
+                ShowGrid: true
+            );
     }
 
     public GenericChart Build3DSurfaceChart(ChartData cd)

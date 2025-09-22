@@ -71,9 +71,9 @@ public partial class MainWindow : Window
     height: 100%;
     width: 100%;
     margin: 0; padding: 0;
-    overflow: hidden;            /* WKWebView любит скролл — уберём */
+    overflow: hidden;         
   }
-  /* plotly контейнеры — на весь доступный размер */
+
   .js-plotly-plot, .plot-container, .svg-container, .main-svg, .plotly {
     width: 100% !important;
     height: 100% !important;
@@ -87,7 +87,6 @@ public partial class MainWindow : Window
       var h = document.documentElement.clientHeight;
       var plots = document.getElementsByClassName('js-plotly-plot');
       for (var i = 0; i < plots.length; i++) {
-        // подстраховочно обновим размеры контейнера
         plots[i].style.width  = w + 'px';
         plots[i].style.height = h + 'px';
         Plotly.relayout(plots[i], { autosize: true });
@@ -96,7 +95,6 @@ public partial class MainWindow : Window
     } catch(e) { /* noop */ }
   }
 
-  // ResizeObserver даёт самые стабильные ресайзы в WKWebView
   if (typeof ResizeObserver !== 'undefined') {
     var ro = new ResizeObserver(resizePlots);
     ro.observe(document.documentElement);
