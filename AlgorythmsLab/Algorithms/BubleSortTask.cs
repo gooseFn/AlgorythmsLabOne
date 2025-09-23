@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    internal class BubleSortTask
+    public static class BubleSortTask
     {
         public static void Run(double[] array)
         {

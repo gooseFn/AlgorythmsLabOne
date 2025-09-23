@@ -23,6 +23,20 @@ public static class ChartRegistry
                 var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
                 var chart = Builder.Build2DLineChart(chartData);
                 return chart;
+            },
+
+            ["Multiply"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForMultiply(5, 5, 1000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
+
+            ["Naive Calculation Polynom"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForNaiveCalculation(5, 5, 1000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
             }
         };
 }
