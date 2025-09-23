@@ -12,7 +12,6 @@ namespace AlgorythmsLab.Algorithms
         public void Run()
         {
             var result = 1;
-            GC.KeepAlive(result);
         }
     }
 }

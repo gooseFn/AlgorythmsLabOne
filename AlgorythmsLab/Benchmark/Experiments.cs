@@ -122,10 +122,30 @@ namespace AlgorythmsLab.Benchmark
     {
         public ILogicalSteps CreateTask(int[] data, int x) => new RecPowTask(data, x);
         public string GetChartTitle() => "Возведение в степень (рекурсивный алгоритм)";
-        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetXAxisTitle() => "Показатель степени";
         public string GetYAxisTitle() => "Шаги";
-        public Func<double, double> GetApproxFunc() => x => x;
-        public string GetApproxFuncTitle() => "n";
+        public Func<double, double> GetApproxFunc() => x => Math.Log(x);
+        public string GetApproxFuncTitle() => "log(n)";
+    }
+
+    public class QuickPowTaskFactory : IStepsFactory
+    {
+        public ILogicalSteps CreateTask(int[] data, int x) => new QuickPowTask(data, x);
+        public string GetChartTitle() => "Возведение в степень (быстрый алгоритм)";
+        public string GetXAxisTitle() => "Показатель степени";
+        public string GetYAxisTitle() => "Шаги";
+        public Func<double, double> GetApproxFunc() => x => Math.Log(x);
+        public string GetApproxFuncTitle() => "log(n)";
+    }
+
+    public class ClassicQuickPowTaskFactory : IStepsFactory
+    {
+        public ILogicalSteps CreateTask(int[] data, int x) => new ClassicQuickPowTask(data, x);
+        public string GetChartTitle() => "Возведение в степень (классический быстрый алгоритм)";
+        public string GetXAxisTitle() => "Показатель степени";
+        public string GetYAxisTitle() => "Шаги";
+        public Func<double, double> GetApproxFunc() => x => Math.Log(x);
+        public string GetApproxFuncTitle() => "log(n)";
     }
 
     public static class Experiments
@@ -164,13 +184,13 @@ namespace AlgorythmsLab.Benchmark
         private static ChartData BuildChartData2DWithSteps(IStepsFactory factory, int dataSize)
         {
             var steps = new List<Point>();
-            var data = new List<int>();
-            var b = Rnd.Next();
-            for (var i = 1; i <= dataSize; i++)
-            {
-                data.Add(Rnd.Next(1, 101));
+            var baseNumber = 2;
 
-                var task = factory.CreateTask(data.ToArray(), b);
+            for (var i = 0; i < dataSize; i++)
+            {
+                var currentExponent = new int[] { i };
+
+                var task = factory.CreateTask(currentExponent, baseNumber);
                 var stepCount = Benchmark.MeasureStepsCount(task);
                 steps.Add(new Point(i, stepCount));
             }
@@ -184,6 +204,46 @@ namespace AlgorythmsLab.Benchmark
                 factory.GetApproxFuncTitle(),
                 factory.GetXAxisTitle(),
                 factory.GetYAxisTitle()
+            );
+        }
+
+        public static ChartData BuildChartDataForMatrixMultiplication(
+    int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var times = new List<Point>();
+
+            for (var n = 1; n <= dataSize; n++)
+            {
+                for (var m = 1; m <= dataSize; m++)
+                {
+                    var data1 = new int[n, m];
+                    var data2 = new int[m, n];
+                    for (var i = 0; i < n; i++)
+                    {
+                        for (var j = 0; j < m; j++)
+                        {
+                            var val = Rnd.Next();
+                            data1[i, j] = val;
+                            data2[j, i] = val;
+                        }
+                    }
+
+                    var task = new MatrixMultiplicationTask(new Matrix(data1), new Matrix(data2));
+                    var time = Benchmark.MeasureDurationInMs(task, repetitionsCount, warmupCount);
+                    times.Add(new Point(n, m, time));
+                }
+            }
+
+            var approx = ComplexityApproximator.Approximate2D(times, (x, y) => x * x * y);
+
+            return new ChartData(
+                "Матричное произведение",
+                times,
+                approx,
+                "n^2*m",
+                "Размер n",
+                "Размер m",
+                "Время (мс)"
             );
         }
 
@@ -223,7 +283,7 @@ namespace AlgorythmsLab.Benchmark
         }
 
         public static ChartData BuildChartDataForHornerPolynom(
-    int warmupCount, int repetitionsCount, int dataSize)
+            int warmupCount, int repetitionsCount, int dataSize)
         {
             var factory = new HornerPolynomTaskFactory();
             return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
@@ -252,6 +312,18 @@ namespace AlgorythmsLab.Benchmark
         public static ChartData BuildChartDataForRecPow(int dataSize)
         {
             var factory = new RecPowTaskFactory();
+            return BuildChartData2DWithSteps(factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForQuickPow(int dataSize)
+        {
+            var factory = new QuickPowTaskFactory();
+            return BuildChartData2DWithSteps(factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForClassicQuickPow(int dataSize)
+        {
+            var factory = new ClassicQuickPowTaskFactory();
             return BuildChartData2DWithSteps(factory, dataSize);
         }
     }

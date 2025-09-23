@@ -24,8 +24,8 @@ namespace AlgorythmsLab.Benchmark
             var ys = new double[pts.Length];
             for (var i = 0; i < pts.Length; i++)
             {
-                xs[i] = pts[i].XAxis; // x = n
-                ys[i] = pts[i].YAxis; // y = время
+                xs[i] = pts[i].XAxis;
+                ys[i] = pts[i].YAxis;
             }
 
             var fvals = new double[pts.Length];
@@ -62,9 +62,9 @@ namespace AlgorythmsLab.Benchmark
             var zs = new double[pts.Length];
             for (var i = 0; i < pts.Length; i++)
             {
-                xs[i] = pts[i].XAxis; // x = n
-                ys[i] = pts[i].YAxis; // y = m
-                zs[i] = pts[i].ZAxis; // z = время
+                xs[i] = pts[i].XAxis;
+                ys[i] = pts[i].YAxis;
+                zs[i] = pts[i].ZAxis;
             }
 
             var fvals = new double[pts.Length];
@@ -86,31 +86,7 @@ namespace AlgorythmsLab.Benchmark
 
             return result;
         }
-
-        // private static IEnumerable<(string name, Func<double, double> f)> DefaultCandidates1D() =>
-        // [
-        //     ("log n", x => x > 1 ? Math.Log(x) : 0.0),
-        //     ("n", x => x),
-        //     ("n log n", x => x > 1 ? x * Math.Log(x) : 0.0),
-        //     ("n^2", x => x * x),
-        //     ("n^3", x => x * x * x)
-        // ];
-        //
-        // private static IEnumerable<(string name, Func<double, double, double> f)> DefaultCandidates2D() =>
-        // [
-        //     ("n", (n, m) => n),
-        //     ("m", (n, m) => m),
-        //     ("n + m", (n, m) => n + m),
-        //     ("n m", (n, m) => n * m),
-        //     ("n m log n", (n, m) => (n > 1 ? n * Math.Log(n) : 0.0) * m),
-        //     ("n m log m", (n, m) => (m > 1 ? m * Math.Log(m) : 0.0) * n),
-        //     ("n^2 m", (n, m) => n * n * m), // стандартное O(n^2 m) для (n×m)·(m×n)
-        //     ("n m^2", (n, m) => n * m * m),
-        //     ("n^2 m + n m^2", (n, m) => n * n * m + n * m * m),
-        //     ("n^3", (n, m) => n * n * n) // на случай квадратных n≈m
-        // ];
-
-        // МНК-оценка масштаба: c = (Σ t_i f_i)/(Σ f_i^2)
+        
         private static double FitScaleLeastSquares(IReadOnlyList<double> t, IReadOnlyList<double> f)
         {
             double num = 0, den = 0;

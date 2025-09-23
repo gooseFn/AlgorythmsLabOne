@@ -1,49 +1,47 @@
 ﻿using AlgorythmsLab.Benchmark;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-public class ClassicQuickPowTask : ILogicalSteps
+namespace AlgorythmsLab.Algorithms
 {
-    private readonly int[] _data;
-    private readonly double _x;
-    public int Steps { get; private set; }
-
-    public ClassicQuickPowTask(int[] data, double x = 2.0)
+    public class ClassicQuickPowTask(int[] data, int x) : ILogicalSteps
     {
-        _data = data;
-        _x = x;
-        Steps = 0;
-    }
-
-    public void Run()
-    {
-        var result = _x;
-        foreach (var exponent in _data)
+        public int Steps { get; private set; }
+        public void Run()
         {
-            result = Pow(result, exponent);
-        }
-    }
-
-    private double Pow(double @base, int exponent)
-    {
-        var c = @base;
-        var result = 1d;
-        var k = exponent;
-
-        while (k != 0)
-        {
-            Steps++; // Считаем каждый шаг цикла
-
-            if (k % 2 == 0)
+            Steps = 0;
+            int result = x;
+            foreach (var e in data)
             {
-                c *= c;
-                k /= 2;
-            }
-            else
-            {
-                result *= c;
-                k--;
+                result = QuickPow1(result, e);
             }
         }
-
-        return result;
+        private int QuickPow1(int x, int exponent)
+        {
+            int c = x;
+            int f = 1;
+            int k = exponent;
+            Steps += 3;
+            while (k != 0)
+            {
+                Steps += 2;
+                if (k % 2 == 0)
+                {
+                    c = c * c;
+                    k = k / 2;
+                    Steps += 2;
+                }
+                else
+                {
+                    f = f * c;
+                    k = k - 1;
+                    Steps += 2;
+                }
+            }
+            return f;
+        }
     }
 }

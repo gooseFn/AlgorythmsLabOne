@@ -11,12 +11,12 @@ public static class ChartRegistry
     public static Dictionary<string, Func<GenericChart>> All { get; } =
         new()
         {
-            //["Const"] = () =>
-            //{
-            //    var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
-            //    var chart = Builder.Build2DLineChart(chartData);
-            //    return chart;
-            //},
+            ["Const"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
 
             //["Summa"] = () =>
             //{
@@ -74,10 +74,31 @@ public static class ChartRegistry
             //    return chart;
             //},
 
-            ["Rec Pow"] = () =>
+            //["Rec Pow"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForRecPow(500000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Quick Pow"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForQuickPow(500000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Classic Quick Pow"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForClassicQuickPow(500000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            ["Matrix Multiplictaion"] = () =>
             {
-                var chartData = Experiments.BuildChartDataForRecPow(1000);
-                var chart = Builder.Build2DLineChart(chartData);
+                var chartData = Experiments.BuildChartDataForMatrixMultiplication(5, 5, 20);
+                var chart = Builder.Build3DSurfaceChart(chartData);
                 return chart;
             }
         };

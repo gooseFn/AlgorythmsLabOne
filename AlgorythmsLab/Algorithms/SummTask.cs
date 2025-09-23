@@ -13,7 +13,6 @@ namespace AlgorythmsLab.Algorithms
             {
                 result += item;
             }
-            GC.KeepAlive(result);
         }
     }
 }

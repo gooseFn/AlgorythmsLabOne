@@ -12,7 +12,5 @@ public class MultiplyTask(int[] data) : ITask
         {
             result *= i;
         }
-
-        GC.KeepAlive(result);
     }
 }

@@ -3,6 +3,7 @@ using Plotly.NET;
 using Plotly.NET.CSharp;
 using Plotly.NET.LayoutObjects;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Chart = Plotly.NET.CSharp.Chart;
 
@@ -12,7 +13,6 @@ public class ChartBuilder
 {
     public GenericChart Build2DLineChart(ChartData cd)
     {
-        // Линия с маркерами для экспериментальных результатов
         var s1 = Chart
             .Scatter<double, double, string>(
                 x: cd.EmpiricalResults.Select(p => p.XAxis),
@@ -103,10 +103,45 @@ public class ChartBuilder
                 Opacity: 0.5,
                 ShowScale: false);
 
-        return Plotly.NET.Chart.Combine([s1, s2])
-            .WithTitle(cd.Title)
-            .WithXAxisStyle(Title.init(cd.XAxisTitle))
-            .WithYAxisStyle(Title.init(cd.YAxisTitle))
-            .WithZAxisStyle(Title.init(cd.ZAxisTitle));
+        var combinedChart = Plotly.NET.Chart.Combine([s1, s2])
+            .WithTitle(cd.Title);
+
+        var layout = new Layout();
+
+        layout.SetValue("plot_bgcolor", "#FFFFFF");
+        layout.SetValue("paper_bgcolor", "#FFFFFF");
+
+        var scene = new Dictionary<string, object>
+        {
+            ["bgcolor"] = "#FFFFFF",
+            ["xaxis"] = new Dictionary<string, object>
+            {
+                ["title"] = new { text = cd.XAxisTitle },
+                ["gridcolor"] = "#FFFFFF",
+                ["showgrid"] = false,
+                ["linecolor"] = "#000000",
+                ["zerolinecolor"] = "#000000"
+            },
+            ["yaxis"] = new Dictionary<string, object>
+            {
+                ["title"] = new { text = cd.YAxisTitle },
+                ["gridcolor"] = "#FFFFFF",
+                ["showgrid"] = false,
+                ["linecolor"] = "#000000",
+                ["zerolinecolor"] = "#000000"
+            },
+            ["zaxis"] = new Dictionary<string, object>
+            {
+                ["title"] = new { text = cd.ZAxisTitle },
+                ["gridcolor"] = "#FFFFFF",
+                ["showgrid"] = false,
+                ["linecolor"] = "#000000",
+                ["zerolinecolor"] = "#000000"
+            }
+        };
+
+        layout.SetValue("scene", scene);
+
+        return combinedChart.WithLayout(layout);
     }
 }

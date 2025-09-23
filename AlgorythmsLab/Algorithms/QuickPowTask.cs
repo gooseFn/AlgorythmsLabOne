@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlgorythmsLab.Benchmark;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,26 +7,40 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    public static class QuickPowTask
+    public class QuickPowTask(int[] data, int x) : ILogicalSteps
     {
-        public static double QuickPow(double x, int n)
+        public int Steps { get; private set; }
+
+        public void Run()
         {
-            double c = x;
-            int k = n;
-            double f = 1;
+            Steps = 0;
+            var result = x;
+            foreach (var e in data)
+            {
+                result = QuickPow(result, e);
+            }
+;        }
+
+        private int QuickPow(int x, int exponent)
+        {
+            int c = x;
+            int k = exponent;
+            int result = 1;
+            Steps += 3;
 
             while (k != 0)
             {
+                Steps++;
                 if (k % 2 == 1)
                 {
-                    f = f * c;
+                    result *= c;
+                    Steps++;
                 }
-
-                k = k / 2;
-                c = c * c;
+                c *= c;
+                k /= 2;
+                Steps += 2;
             }
-
-            return f;
+            return result;
         }
     }
 }

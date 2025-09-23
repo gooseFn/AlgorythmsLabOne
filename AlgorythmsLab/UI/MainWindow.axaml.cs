@@ -105,7 +105,6 @@ public partial class MainWindow : Window
 })();
 </script>";
 
-        // если есть <head> — вставим сразу после открывающего тега
         var idxHead = html.IndexOf("<head", StringComparison.OrdinalIgnoreCase);
         if (idxHead >= 0)
         {
@@ -116,7 +115,6 @@ public partial class MainWindow : Window
             }
         }
 
-        // оборачиваем, если <head> отсутствует
         return $@"
 <!doctype html>
 <html lang=""ru"">
