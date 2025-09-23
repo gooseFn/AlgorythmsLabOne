@@ -38,6 +38,26 @@ namespace AlgorythmsLab.Benchmark
         public string GetApproxFuncTitle() => "n";
     }
 
+    public class MultiplyTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new MultiplyTask(data);
+        public string GetChartTitle() => "Произведение элементов";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
+    public class NaiveCalculationTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new NaiveCalculationTask(data);
+        public string GetChartTitle() => "Наивное вычисление многослена";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
     public static class Experiments
     {
         private static readonly Random Rnd = new();
@@ -82,6 +102,20 @@ namespace AlgorythmsLab.Benchmark
             int warmupCount, int repetitionsCount, int dataSize)
         {
             var factory = new SummTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForMultiply(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new MultiplyTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForNaiveCalculation(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new NaiveCalculationTaskFactory();
             return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
         }
     }

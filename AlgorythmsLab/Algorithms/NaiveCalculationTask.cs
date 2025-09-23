@@ -4,9 +4,9 @@ using System;
 
 namespace AlgorythmsLab.Algorithms
 {
-    public static class NaiveCalculationTask
+    public class NaiveCalculationTask(int[] data) : ITask
     {
-        static double Direct(int[] data)
+        public void Run()
         {
             double x = 1.5;
             double result = 0;
@@ -15,8 +15,6 @@ namespace AlgorythmsLab.Algorithms
             {
                 result += data[k] * Math.Pow(x, k);
             }
-
-            return result;
         }
     }
 }

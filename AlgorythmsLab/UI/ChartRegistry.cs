@@ -13,14 +13,28 @@ public static class ChartRegistry
         {
             ["Const"] = () =>
             {
-                var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
+                var chartData = Experiments.BuildChartDataForConstant(5, 5, 10);
                 var chart = Builder.Build2DLineChart(chartData);
                 return chart;
             },
 
             ["Summa"] = () =>
             {
-                var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
+                var chartData = Experiments.BuildChartDataForSum(5, 5, 10);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
+
+            ["Multiply"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForMultiply(5, 5, 10);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
+
+            ["Naive Calculation Polynom"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForNaiveCalculation(5, 5, 1000);
                 var chart = Builder.Build2DLineChart(chartData);
                 return chart;
             }
