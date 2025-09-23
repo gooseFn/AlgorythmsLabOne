@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    internal class FindAverageTask(int[] data) : ITask
+    public class FindAverageTask(int[] data) : ITask
     {
         public void Run()
         {

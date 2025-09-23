@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    internal class SmoothArrayTask(int[] data) : ITask
+    public class SmoothArrayTask(int[] data) : ITask
     {
         public void Run()
         {
