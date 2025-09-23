@@ -22,26 +22,16 @@ namespace AlgorythmsLab.Algorithms
 
         private int Pow(int x, int exponent)
         {
-            var result = 1;
-            var k = 0;
-            Steps += 2;
+            int f = 1;
+            int k = 0;
 
-            for (; ; )
+            while (k < exponent)
             {
-                Steps++;
-                if (k < exponent)
-                {
-                    result *= x;
-                    k++;
-                    Steps += 2;
-                }
-                else
-                {
-                    break;
-                }
+                f = f * x;
+                k = k + 1;
             }
 
-            return result;
+            return f;
         }
     }
 }

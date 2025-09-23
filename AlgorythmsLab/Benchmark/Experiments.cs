@@ -150,7 +150,7 @@ namespace AlgorythmsLab.Benchmark
     public class FindAverageTaskFactory : IFactory
     {
         public ITask CreateTask(int[] data) => new FindAverageTask(data);
-        public string GetChartTitle() => "Нахождение Среднего Арифметического";
+        public string GetChartTitle() => "Баллансировка Массива";
         public string GetXAxisTitle() => "Размерность вектора v";
         public string GetYAxisTitle() => "Время (мс)";
         public Func<double, double> GetApproxFunc() => x => x;

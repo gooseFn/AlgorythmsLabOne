@@ -67,12 +67,12 @@ public static class ChartRegistry
             //    return chart;
             //},
 
-            ["Simple Pow"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForSimplePow(50000);
-                var chart = Builder.Build2DLineChart(chartData);
-                return chart;
-            },
+            //["Simple Pow"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForSimplePow(50000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
 
             //["Rec Pow"] = () =>
             //{
@@ -95,12 +95,12 @@ public static class ChartRegistry
             //    return chart;
             //},
 
-            //["Matrix Multiplictaion"] = () =>
-            //{
-            //    var chartData = Experiments.BuildChartDataForMatrixMultiplication(5, 5, 50);
-            //    var chart = Builder.Build3DSurfaceChart(chartData);
-            //    return chart;
-            //}
+            ["Matrix Multiplictaion"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForMatrixMultiplication(5, 5, 40);
+                var chart = Builder.Build3DSurfaceChart(chartData);
+                return chart;
+            }
 
             //["Find Average"] = () =>
             //{
@@ -111,7 +111,7 @@ public static class ChartRegistry
 
             //["Balance of array"] = () =>
             //{
-            //    var chartData = Experiments.BuildChartDataForFindAverage(5, 5, 10000);
+            //    var chartData = Experiments.BuildChartDataForMinPartitionDifference(5, 5, 10);
             //    var chart = Builder.Build2DLineChart(chartData);
             //    return chart;
             //},

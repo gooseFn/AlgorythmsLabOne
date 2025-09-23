@@ -14,9 +14,6 @@ public class Matrix
         Content = matrix ?? throw new ArgumentNullException(nameof(matrix));
         Rows = matrix.GetLength(0);
         Columns = matrix.GetLength(1);
-
-        if (Rows == 0 || Columns == 0)
-            throw new ArgumentException("Matrix cannot have zero dimensions");
     }
 }
 public class MatrixMultiplicationTask : ITask
@@ -28,8 +25,6 @@ public class MatrixMultiplicationTask : ITask
     {
         _leftMatrix = leftMatrix ?? throw new ArgumentNullException(nameof(leftMatrix));
         _rightMatrix = rightMatrix ?? throw new ArgumentNullException(nameof(rightMatrix));
-        if (_leftMatrix.Columns != _rightMatrix.Rows)
-            throw new ArgumentException("Matrices dimensions are incompatible for multiplication");
     }
 
     public void Run()
