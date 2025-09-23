@@ -61,7 +61,7 @@ namespace AlgorythmsLab.Benchmark
     public class NaiveCalculationTaskFactory : IFactory
     {
         public ITask CreateTask(int[] data) => new NaiveCalculationTask(data);
-        public string GetChartTitle() => "Наивное вычисление многослена";
+        public string GetChartTitle() => "Наивное вычисление многочлена";
         public string GetXAxisTitle() => "Размерность вектора v";
         public string GetYAxisTitle() => "Время (мс)";
         public Func<double, double> GetApproxFunc() => x => x;
@@ -112,7 +112,7 @@ namespace AlgorythmsLab.Benchmark
     {
         public ILogicalSteps CreateTask(int[] data, int x) => new SimplePowTask(data, x);
         public string GetChartTitle() => "Возведение в степень (простой алгоритм)";
-        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetXAxisTitle() => "Показатель степени";
         public string GetYAxisTitle() => "Шаги";
         public Func<double, double> GetApproxFunc() => x => x;
         public string GetApproxFuncTitle() => "n";
