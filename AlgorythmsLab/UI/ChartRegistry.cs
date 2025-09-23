@@ -11,19 +11,19 @@ public static class ChartRegistry
     public static Dictionary<string, Func<GenericChart>> All { get; } =
         new()
         {
-            ["Const"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
-                var chart = Builder.Build2DLineChart(chartData);
-                return chart;
-            },
-
-            //["Summa"] = () =>
+            //["Const"] = () =>
             //{
-            //    var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
+            //    var chartData = Experiments.BuildChartDataForConstant(5, 5, 15000);
             //    var chart = Builder.Build2DLineChart(chartData);
             //    return chart;
             //},
+
+            ["Summa"] = () =>
+            {
+                var chartData = Experiments.BuildChartDataForSum(5, 5, 100000);
+                var chart = Builder.Build2DLineChart(chartData);
+                return chart;
+            },
 
             //["Multiply"] = () =>
             //{
@@ -95,11 +95,39 @@ public static class ChartRegistry
             //    return chart;
             //},
 
-            ["Matrix Multiplictaion"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForMatrixMultiplication(5, 5, 20);
-                var chart = Builder.Build3DSurfaceChart(chartData);
-                return chart;
-            }
+            //["Matrix Multiplictaion"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForMatrixMultiplication(5, 5, 20);
+            //    var chart = Builder.Build3DSurfaceChart(chartData);
+            //    return chart;
+            //}
+
+            //["Find Average"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForFindAverage(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Balance of array"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForFindAverage(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Parity"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForGroupByParity(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Smoothing Array"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForSmoothArray(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
         };
 }

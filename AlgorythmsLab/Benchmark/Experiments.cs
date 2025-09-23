@@ -147,6 +147,45 @@ namespace AlgorythmsLab.Benchmark
         public Func<double, double> GetApproxFunc() => x => Math.Log(x);
         public string GetApproxFuncTitle() => "log(n)";
     }
+    public class FindAverageTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new FindAverageTask(data);
+        public string GetChartTitle() => "Нахождение Среднего Арифметического";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
+    public class MinPartitionDifferenceTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new MinPartitionDifferenceTask(data);
+        public string GetChartTitle() => "Баллансировка Массива";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
+    public class GroupByParityTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new GroupByParityTask(data);
+        public string GetChartTitle() => "Чётность нечётность";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
+
+    public class SmoothArrayTaskFactory : IFactory
+    {
+        public ITask CreateTask(int[] data) => new SmoothArrayTask(data);
+        public string GetChartTitle() => "Сглаживание Массива";
+        public string GetXAxisTitle() => "Размерность вектора v";
+        public string GetYAxisTitle() => "Время (мс)";
+        public Func<double, double> GetApproxFunc() => x => x;
+        public string GetApproxFuncTitle() => "n";
+    }
 
     public static class Experiments
     {
@@ -325,6 +364,33 @@ namespace AlgorythmsLab.Benchmark
         {
             var factory = new ClassicQuickPowTaskFactory();
             return BuildChartData2DWithSteps(factory, dataSize);
+        }
+        public static ChartData BuildChartDataForFindAverage(
+    int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new FindAverageTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForMinPartitionDifference(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new MinPartitionDifferenceTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForGroupByParity(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new GroupByParityTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
+        }
+
+        public static ChartData BuildChartDataForSmoothArray(
+            int warmupCount, int repetitionsCount, int dataSize)
+        {
+            var factory = new SmoothArrayTaskFactory();
+            return BuildChartData2DWithDuration(warmupCount, repetitionsCount, factory, dataSize);
         }
     }
 }
