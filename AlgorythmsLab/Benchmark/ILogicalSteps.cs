@@ -9,6 +9,5 @@ namespace AlgorythmsLab.Benchmark
     public interface ILogicalSteps : ITask
     {
         int Steps { get; }
-        void ResetSteps();
     }
 }

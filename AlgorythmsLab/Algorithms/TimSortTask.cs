@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlgorythmsLab.Benchmark;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,24 +7,24 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    public class TimSortTask
+    public class TimSortTask(int[] data) : ITask
     {
         private const int MIN_MERGE = 32;
         private const int MIN_GALLOP = 7;
 
-        public static void Run(double[] array)
+        public void Run()
         {
-            if (array == null || array.Length <= 1)
+            if (data == null || data.Length <= 1)
                 return;
 
-            int n = array.Length;
+            int n = data.Length;
             int minRun = MinRunLength(n);
 
             // Разбиваем на подмассивы и сортируем их
             for (int i = 0; i < n; i += minRun)
             {
                 int end = Math.Min(i + minRun - 1, n - 1);
-                InsertionSort(array, i, end);
+                InsertionSort(data, i, end);
             }
 
             // Многофазное слияние
@@ -36,7 +37,7 @@ namespace AlgorythmsLab.Algorithms
 
                     if (mid < right)
                     {
-                        Merge(array, left, mid, right);
+                        Merge(data, left, mid, right);
                     }
                 }
             }
@@ -55,11 +56,11 @@ namespace AlgorythmsLab.Algorithms
         }
 
         // Оптимизированная сортировка вставками для double
-        private static void InsertionSort(double[] array, int left, int right)
+        private static void InsertionSort(int[] array, int left, int right)
         {
             for (int i = left + 1; i <= right; i++)
             {
-                double current = array[i];
+                int current = array[i];
                 int j = i - 1;
 
                 // Сдвигаем элементы больше текущего
@@ -73,13 +74,13 @@ namespace AlgorythmsLab.Algorithms
         }
 
         // Основное слияние для double
-        private static void Merge(double[] array, int left, int mid, int right)
+        private static void Merge(int[] array, int left, int mid, int right)
         {
             int len1 = mid - left + 1;
             int len2 = right - mid;
 
-            double[] leftArr = new double[len1];
-            double[] rightArr = new double[len2];
+            int[] leftArr = new int[len1];
+            int[] rightArr = new int[len2];
 
             Array.Copy(array, left, leftArr, 0, len1);
             Array.Copy(array, mid + 1, rightArr, 0, len2);
@@ -119,3 +120,4 @@ namespace AlgorythmsLab.Algorithms
         }
     }
 }
+

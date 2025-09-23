@@ -24,7 +24,7 @@ namespace AlgorythmsLab.Benchmark
             return stopwatch.Elapsed.TotalMilliseconds / repetitionCount;
         }
 
-        public static int MeasureStepsCount<T>(T task) where T : ITask, ILogicalSteps
+        public static int MeasureStepsCount(ILogicalSteps task)
         {
             task.Run();
             return task.Steps;

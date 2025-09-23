@@ -1,34 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AlgorythmsLab.Benchmark;
 
-namespace AlgorythmsLab.Algorithms
+public class ClassicQuickPowTask : ILogicalSteps
 {
-    internal class ClassicQuickPowTask
+    private readonly int[] _data;
+    private readonly double _x;
+    public int Steps { get; private set; }
+
+    public ClassicQuickPowTask(int[] data, double x = 2.0)
     {
-        public static double QuickPow1(double x, int n)
+        _data = data;
+        _x = x;
+        Steps = 0;
+    }
+
+    public void Run()
+    {
+        var result = _x;
+        foreach (var exponent in _data)
         {
-            double c = x;
-            double f = 1;
-            int k = n;
-
-            while (k != 0)
-            {
-                if (k % 2 == 0)
-                {
-                    c = c * c;
-                    k = k / 2;
-                }
-                else
-                {
-                    f = f * c;
-                    k = k - 1;
-                }
-            }
-
-            return f;
+            result = Pow(result, exponent);
         }
+    }
+
+    private double Pow(double @base, int exponent)
+    {
+        var c = @base;
+        var result = 1d;
+        var k = exponent;
+
+        while (k != 0)
+        {
+            Steps++; // Считаем каждый шаг цикла
+
+            if (k % 2 == 0)
+            {
+                c *= c;
+                k /= 2;
+            }
+            else
+            {
+                result *= c;
+                k--;
+            }
+        }
+
+        return result;
     }
 }

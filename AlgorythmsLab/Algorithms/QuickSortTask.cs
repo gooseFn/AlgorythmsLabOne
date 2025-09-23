@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlgorythmsLab.Benchmark;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,17 +7,17 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    internal class QuickSortTask
+    public class QuickSortTask(int[] data) : ITask
     {
-        public static void QuickSort(double[] array)
+        public void Run()
         {
-            if (array == null || array.Length <= 1)
+            if (data == null || data.Length <= 1)
                 return;
 
-            QuickSort(array, 0, array.Length - 1);
+            QuickSort(data, 0, data.Length - 1);
         }
 
-        private static void QuickSort(double[] array, int left, int right)
+        private static void QuickSort(int[] array, int left, int right)
         {
             if (left < right)
             {
@@ -27,7 +28,7 @@ namespace AlgorythmsLab.Algorithms
             }
         }
 
-        private static int Partition(double[] array, int left, int right)
+        private static int Partition(int[] array, int left, int right)
         {
             double pivot = array[right];  // Опорный элемент (последний)
             int i = left - 1;
@@ -45,9 +46,9 @@ namespace AlgorythmsLab.Algorithms
             return i + 1;
         }
 
-        private static void Swap(double[] array, int i, int j)
+        private static void Swap(int[] array, int i, int j)
         {
-            double temp = array[i];
+            int temp = array[i];
             array[i] = array[j];
             array[j] = temp;
         }

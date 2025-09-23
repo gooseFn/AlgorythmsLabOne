@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlgorythmsLab.Benchmark;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,21 +7,17 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    public static class BubleSortTask
+    public class BubleSortTask(int[] data) : ITask
     {
-        public static void Run(double[] array)
+        public void Run()
         {
-            int n = array.Length;
-
-            for (int i = 0; i < n - 1; i++)
+            for (int i = 0; i < data.Length; i++)
             {
-                for (int j = 0; j < n - i - 1; j++)
+                for (int j = 0; j < data.Length - 1; j++)
                 {
-                    if (array[j] > array[j + 1])
+                    if (data[j] > data[j + 1])
                     {
-                        double temp = array[j];
-                        array[j] = array[j + 1];
-                        array[j + 1] = temp;
+                        (data[j + 1], data[j]) = (data[j], data[j + 1]);
                     }
                 }
             }

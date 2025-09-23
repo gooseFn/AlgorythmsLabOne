@@ -11,30 +11,72 @@ public static class ChartRegistry
     public static Dictionary<string, Func<GenericChart>> All { get; } =
         new()
         {
-            ["Const"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
-                var chart = Builder.Build2DLineChart(chartData);
-                return chart;
-            },
+            //["Const"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForConstant(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
 
-            ["Summa"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
-                var chart = Builder.Build2DLineChart(chartData);
-                return chart;
-            },
+            //["Summa"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForSum(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
 
-            ["Multiply"] = () =>
-            {
-                var chartData = Experiments.BuildChartDataForMultiply(5, 5, 1000);
-                var chart = Builder.Build2DLineChart(chartData);
-                return chart;
-            },
+            //["Multiply"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForMultiply(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
 
-            ["Naive Calculation Polynom"] = () =>
+            //["Naive Calculation Polynom"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForNaiveCalculation(5, 5, 20000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Buble Sort"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForBubleSort(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Horner's Polynom"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForHornerPolynom(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Quick Sort"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForQuickSort(5, 5, 1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Tim Sort"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForTimSort(5, 5, 30000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            //["Simple Pow"] = () =>
+            //{
+            //    var chartData = Experiments.BuildChartDataForSimplePow(1000);
+            //    var chart = Builder.Build2DLineChart(chartData);
+            //    return chart;
+            //},
+
+            ["Rec Pow"] = () =>
             {
-                var chartData = Experiments.BuildChartDataForNaiveCalculation(5, 5, 1000);
+                var chartData = Experiments.BuildChartDataForRecPow(1000);
                 var chart = Builder.Build2DLineChart(chartData);
                 return chart;
             }

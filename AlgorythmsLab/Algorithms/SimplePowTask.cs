@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlgorythmsLab.Benchmark;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,20 +7,41 @@ using System.Threading.Tasks;
 
 namespace AlgorythmsLab.Algorithms
 {
-    public static class SimplePowTask
+    public class SimplePowTask(int[] data, int x) : ILogicalSteps
     {
-        public static double Pow(double x, int n)
-        {
-            double f = 1;
-            int k = 0;
+        public int Steps { get; private set; }
 
-            while (k < n)
+        public void Run()
+        {
+            int result = x;
+            foreach (var e in data)
             {
-                f = f * x;
-                k = k + 1;
+                result = Pow(result, e);
+            }
+        }
+
+        private int Pow(int x, int exponent)
+        {
+            var result = 1;
+            var k = 0;
+            Steps += 2;
+
+            for (; ; )
+            {
+                Steps++;
+                if (k < exponent)
+                {
+                    result *= x;
+                    k++;
+                    Steps += 2;
+                }
+                else
+                {
+                    break;
+                }
             }
 
-            return f;
+            return result;
         }
     }
 }
