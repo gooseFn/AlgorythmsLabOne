@@ -11,7 +11,7 @@ namespace AlgorythmsLab.Algorithms
     {
         public void Run()
         {
-            var result = 1;
+            var result = 10000;
         }
     }
 }

@@ -9,8 +9,6 @@ namespace AlgorythmsLab.Benchmark
 {
     public static class ComplexityApproximator
     {
-        private readonly record struct FitResult(string Name, double Scale, double R2);
-
         public static List<Point> Approximate(
             IEnumerable<Point> data,
             Func<double, double> func)
@@ -48,7 +46,7 @@ namespace AlgorythmsLab.Benchmark
             return result;
         }
 
-        public static List<Point> Approximate2D(
+        public static List<Point> Approximate3D(
             IEnumerable<Point> data,
             Func<double, double, double> func)
         {
@@ -86,7 +84,7 @@ namespace AlgorythmsLab.Benchmark
 
             return result;
         }
-        
+
         private static double FitScaleLeastSquares(IReadOnlyList<double> t, IReadOnlyList<double> f)
         {
             double num = 0, den = 0;

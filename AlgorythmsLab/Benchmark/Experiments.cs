@@ -34,7 +34,7 @@ namespace AlgorythmsLab.Benchmark
         public string GetChartTitle() => "Постоянная функция";
         public string GetXAxisTitle() => "Размерность вектора v";
         public string GetYAxisTitle() => "Время (мс)";
-        public Func<double, double> GetApproxFunc() => x => 1;
+        public Func<double, double> GetApproxFunc() => x => 10000;
         public string GetApproxFuncTitle() => "const";
     }
 
@@ -273,13 +273,13 @@ namespace AlgorythmsLab.Benchmark
                 }
             }
 
-            var approx = ComplexityApproximator.Approximate2D(times, (x, y) => x * x * y);
+            var approx = ComplexityApproximator.Approximate3D(times, (x, y) => x * x * y * y);
 
             return new ChartData(
                 "Матричное произведение",
                 times,
                 approx,
-                "n^2*m",
+                "n^2*m^2",
                 "Размер n",
                 "Размер m",
                 "Время (мс)"
